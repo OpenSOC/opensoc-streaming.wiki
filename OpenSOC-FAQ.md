@@ -12,7 +12,7 @@ That depends on your use case and what you use your SIEM tool for.  OpenSOC is d
 
 ### Where can I get help with installing and configuring OpenSOC
 
-Cisco has a support team that should be able to assist with the basics to get you up and going with OpenSOC.  Please reach out to jsirota@cisco.com for additional information.
+Cisco has a support team that should be able to assist with the basics to get you up and going with OpenSOC.  Please reach out to Michael Burg miburg@cisco.com for additional support information.
 
 ### Can I run OpenSOC with Solr instead of ElasticSearch?
 
