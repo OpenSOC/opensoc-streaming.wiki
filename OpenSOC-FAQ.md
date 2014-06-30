@@ -6,6 +6,10 @@ Yes.  While we test it primarily with Hortonworks distributions OpenSOC is built
 
 Not at all.  OpenSOC will run on any environment that can support Flume, Kafka, Storm, Elastic Search, and Hadoop.  While Cisco UCS servers are highly recommended as those are the servers we test OpenSOC on they are by no means a requirement.
 
+### Can OpenSOC replace my SIEM tool?
+
+That depends on your use case and what you use your SIEM tool for.  OpenSOC is designed to be much more than just a SEIM tool, but it does provide SIEM-like component that may be suitable to replace your SIEM tool on case-by-case basis.
+
 ### Can I run OpenSOC with Solr instead of ElasticSearch?
 
 Yes, if you write your own adapter.  OpenSOC is extensible and our indexing bolt comes with a capability to be extended with a Solr adapter instead of using Elastic Search adapters provided by the OpenSOC team.  The Solr adapter is currently on our road map.  If you are interested in accelerating the development of the Solr adapter and would be willing to contribute to the OpenSOC baseline please let us know 
