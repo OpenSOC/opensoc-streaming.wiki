@@ -2,6 +2,10 @@
 
 Yes.  While we test it primarily with Hortonworks distributions OpenSOC is built with all open-source components and should work on Cloudera, MapR, Pivotal, and other custom Hadoop distributions.  Our test team concentrates on testing and supporting OpenSOC on Hortonworks and it is highly recommended to run OpenSOC on HDP.  If you do decide to deploy OpenSOC on other platforms, however, please let us know if you see any issues and we would be happy to address them.
 
+### Does OpenSOC have to run on Cisco UCS gear?
+
+Not at all.  OpenSOC will run on any environment that can support Flume, Kafka, Storm, Elastic Search, and Hadoop.  While Cisco UCS servers are highly recommended as those are the servers we test OpenSOC on they are by no means a requirement.
+
 ### Can I run OpenSOC with Solr instead of ElasticSearch?
 
 Yes, if you write your own adapter.  OpenSOC is extensible and our indexing bolt comes with a capability to be extended with a Solr adapter instead of using Elastic Search adapters provided by the OpenSOC team.  The Solr adapter is currently on our road map.  If you are interested in accelerating the development of the Solr adapter and would be willing to contribute to the OpenSOC baseline please let us know 
