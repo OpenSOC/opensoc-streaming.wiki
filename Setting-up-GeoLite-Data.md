@@ -37,9 +37,18 @@ load data infile 'GeoLiteCity-Location.csv'  into table `location`  fields termi
 Finally, with the data loaded we need to define a stored function to make it easier on us to query the database.  To do so enter the following commands in the MySQL shell:
 
 ```
-DELIMITER $$ DROP FUNCTION IF EXISTS `IPTOLOCID` $$ CREATE FUNCTION `IPTOLOCID`( ip VARCHAR(15)) RETURNS int(10)
- unsigned BEGIN   DECLARE ipn INTEGER UNSIGNED;   DECLARE locID_var INTEGER; IF ip LIKE '192.168.%' OR ip LIKE
- '10.%' THEN RETURN 0; END IF; SET ipn = INET_ATON(ip); SELECT locID INTO locID_var     FROM `blocks` INNER JOIN 
-(SELECT MAX(startIPNum) AS start FROM `blocks` WHERE startIPNum <= ipn) AS s ON (startIPNum = s.start) WHERE
- endIPNum >= ipn;   RETURN locID_var; END $$  DELIMITER ;
+ DELIMITER $$ 
+ DROP FUNCTION IF EXISTS `IPTOLOCID` $$ 
+ CREATE FUNCTION `IPTOLOCID`( ip VARCHAR(15)) RETURNS int(10) unsigned 
+ BEGIN
+    DECLARE ipn INTEGER UNSIGNED;
+    DECLARE locID_var INTEGER; 
+    IF ip LIKE '192.168.%' OR ip LIKE '10.%' THEN RETURN 0;
+    END IF;
+    SET ipn = INET_ATON(ip);
+    SELECT locID INTO locID_var FROM `blocks` INNER JOIN (SELECT MAX(startIPNum) AS start FROM `blocks` WHERE startIPNum <= ipn) AS s ON (startIPNum = s.start) WHERE endIPNum >= ipn;
+    RETURN locID_var; 
+END
+$$  
+DELIMITER ;
 ```
